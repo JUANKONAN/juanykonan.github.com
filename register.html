@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - MediRDV</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+           
+                <p class="tagline">Gestion intelligente de rendez-vous</p>
+            </div>
+            <button class="mobile-nav-toggle" aria-label="Ouvrir le menu" onclick="toggleMenu()"></button>
+            <ul class="nav-menu" role="menubar" aria-label="Menu principal">
+                <li role="none"><a role="menuitem" href="index.html#accueil">Accueil</a></li>
+                <li role="none"><a role="menuitem" href="index.html#services">Services</a></li>
+                <li role="none"><a role="menuitem" href="index.html#avantages">Avantages</a></li>
+                <li role="none"><a role="menuitem" href="login.html" class="btn-login">Connexion</a></li>
+            </ul>
+        </div>
+    </header>
+    <div class="auth-container">
+        <div class="auth-box wide">
+            <h1>🏥 MediRDV</h1>
+            <h2>Créer un compte — Inscription</h2>
+            
+            <form id="registerForm" method="POST" action="../backend/auth/register.php">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required placeholder="Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" required placeholder="Jean">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78">
+                    </div>
+                    <div class="form-group">
+                        <label for="date_naissance">Date de naissance</label>
+                        <input type="date" id="date_naissance" name="date_naissance">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_naissance">Date de Naissance</label>
+                    <input type="date" id="date_naissance" name="date_naissance">
+                </div>
+
+                <div class="form-group">
+                    <label for="adresse">Adresse</label>
+                    <input type="text" id="adresse" name="adresse" placeholder="123 Rue de la Paix, Paris">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" required placeholder="Minimum 8 caractères">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirmer le mot de passe</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">J'accepte les conditions d'utilisation et la politique de confidentialité</label>
+                </div>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-full">S'Inscrire</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Vous avez déjà un compte ? <a href="login.html">Se connecter</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

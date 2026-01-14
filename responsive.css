@@ -1,0 +1,379 @@
+/* ===================================
+   RESPONSIVE - MOBILE FIRST
+   =================================== */
+
+/* Tablettes et écrans moyens (768px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .illustration {
+        font-size: 120px;
+        margin-top: 30px;
+    }
+
+    .services-grid,
+    .contact-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+}
+
+/* Petits écrans (480px - 768px) */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    .navbar {
+        padding: 0;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 10px;
+    }
+
+    .btn-login {
+        width: 100%;
+    }
+
+    /* Héros */
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .illustration {
+        font-size: 100px;
+    }
+
+    /* Services */
+    .services,
+    .avantages {
+        padding: 40px 20px;
+    }
+
+    .services h2,
+    .avantages h2,
+    .contact h2 {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+
+    .services-grid,
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .avantages-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .avantage-item {
+        margin-bottom: 20px;
+    }
+
+    /* Dashboard */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .sidebar-nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .nav-link {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .card-icon {
+        font-size: 28px;
+    }
+
+    .card-value {
+        font-size: 24px;
+    }
+
+    /* Formulaires */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    footer .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Très petits écrans (< 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    html, body {
+        font-size: 14px;
+    }
+
+    /* Navbar */
+    .logo {
+        font-size: 24px;
+    }
+
+    .tagline {
+        font-size: 10px;
+    }
+
+    /* Héros */
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .illustration {
+        font-size: 80px;
+        margin-top: 20px;
+    }
+
+    /* Sections */
+    .services,
+    .avantages,
+    .contact {
+        padding: 30px 15px;
+    }
+
+    .services h2,
+    .avantages h2,
+    .contact h2 {
+        font-size: 22px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    .service-icon {
+        font-size: 36px;
+    }
+
+    .service-card h3 {
+        font-size: 16px;
+    }
+
+    .avantage-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .avantage-text h4 {
+        font-size: 16px;
+    }
+
+    /* Tableau de bord */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .card-icon {
+        font-size: 24px;
+    }
+
+    .card-value {
+        font-size: 20px;
+    }
+
+    .sidebar-nav ul {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    /* Modales */
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    /* Boutons */
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .section-header {
+        gap: 10px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .tabs {
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+}
+
+/* Ultra petits écrans (< 320px) */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 8px;
+    }
+
+    html, body {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 18px;
+    }
+
+    .illustration {
+        font-size: 60px;
+    }
+
+    .services h2,
+    .avantages h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-wrapper {
+        flex-direction: column;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .sidebar,
+    .nav-link,
+    .btn,
+    footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: white;
+    }
+
+    .dashboard-card,
+    .appointment-card {
+        page-break-inside: avoid;
+    }
+}

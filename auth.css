@@ -1,0 +1,153 @@
+/* ===================================
+   STYLES AUTHENTIFICATION - Sobre
+   Utilise les variables globales pour cohérence
+   =================================== */
+
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--muted);
+    padding: 18px;
+}
+
+.auth-box {
+    position: relative;
+    background-color: var(--panel);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 420px;
+    animation: slideUp 0.28s ease;
+    border: 1px solid var(--border-color);
+}
+
+.auth-box.wide {
+    max-width: 680px;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.auth-box h1 {
+    text-align: left;
+    font-size: 20px;
+    margin: 0 0 6px 0;
+    color: var(--primary-color);
+}
+
+.auth-box h2 {
+    text-align: left;
+    font-size: 14px;
+    margin: 0 0 14px 0;
+    color: var(--text-muted);
+}
+
+.auth-box form { margin-bottom: 10px; }
+
+.auth-footer {
+    text-align: center;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 18px;
+}
+
+.auth-footer p { margin: 8px 0; color: var(--text-muted); }
+
+.auth-footer a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+
+.form-row { display: flex; gap: 8px; }
+.form-row .form-group { flex: 1; }
+
+/* Validation states */
+.form-group input.error { border-color: rgba(220, 38, 38, 0.9); background-color: #fff5f5; }
+.form-group input.success { border-color: rgba(16, 185, 129, 0.9); background-color: #f0fdf4; }
+
+.error-message { display:none; background-color: rgba(239,68,68,0.06); color:#991b1b; padding:10px; border-radius:8px; margin-bottom:12px; font-size:14px; }
+.error-message.show { display:block; }
+
+/* Form fields */
+.form-group label { display:block; margin-bottom:6px; font-weight:600; color:var(--text-dark); font-size:14px }
+.form-group input, .form-group select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-color); font-size:14px; transition:var(--transition); background:transparent; color:var(--text-dark) }
+.form-group input:focus { outline:none; border-color:var(--primary-color); box-shadow:0 6px 18px rgba(43,108,176,0.06); }
+
+.form-group.checkbox { display:flex; align-items:center; gap:10px; color:var(--text-muted); }
+
+/* Buttons */
+.btn { cursor:pointer; border:none; border-radius:8px; font-weight:600; font-size:14px; padding:10px 12px; transition:var(--transition); }
+.btn-primary { background:var(--primary-color); color:#fff; box-shadow:var(--shadow-sm); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.btn-full { width:100%; }
+
+/* Security small note */
+.security-info { margin-top:14px; text-align:center; font-size:13px; color:var(--text-muted); }
+.security-info span { color:var(--primary-color); font-weight:700 }
+
+/* Subtle glass effect */
+.auth-box::before { content:""; position:absolute; inset:0; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)); pointer-events:none }
+
+/* Responsive */
+@media (max-width: 640px) { .form-row { flex-direction: column; }
+.auth-box { padding:22px } .auth-box h1{font-size:22px} }
+/* ================== Animations supplémentaires ================== */
+
+/* Animation légère sur focus des inputs */
+.form-group input:focus {
+    animation: inputGlow 0.6s ease-in-out;
+}
+
+@keyframes inputGlow {
+    0% { box-shadow: 0 0 0 rgba(43,108,176,0); }
+    50% { box-shadow: 0 0 8px rgba(43,108,176,0.2); }
+    100% { box-shadow: 0 0 0 rgba(43,108,176,0); }
+}
+
+/* Animation bouton hover pulse */
+.btn-primary:hover {
+    animation: pulseBtn 0.4s ease forwards;
+}
+
+@keyframes pulseBtn {
+    0% { transform: scale(1) translateY(-2px); }
+    50% { transform: scale(1.05) translateY(-3px); }
+    100% { transform: scale(1) translateY(-2px); }
+}
+
+/* Apparition douce des messages d'erreur */
+.error-message.show {
+    animation: fadeInError 0.3s ease forwards;
+}
+
+@keyframes fadeInError {
+    0% { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Animation subtile des labels lors de focus */
+.form-group input:focus + label,
+.form-group select:focus + label {
+    animation: labelFloat 0.3s ease forwards;
+}
+
+@keyframes labelFloat {
+    0% { transform: translateY(0); color: var(--text-dark); }
+    100% { transform: translateY(-2px); color: var(--primary-color); }
+}
+
+/* Animation de pulse sur le conteneur auth-box au chargement */
+.auth-box {
+    animation: slideUp 0.28s ease, boxPulse 1.2s ease-in-out 0.3s;
+}
+
+@keyframes boxPulse {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.01); }
+}
+
+/* ===================================
+   FIN STYLES AUTHENTIFICATION
+   =================================== */       

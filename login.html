@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - MediRDV</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+    <script src="../assets/js/main.js" defer></script>
+
+    <!-- Utilise maintenant assets/css/auth.css pour un style sobre -->
+</head>
+<body>
+
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+                
+                <p class="tagline">Gestion intelligente de rendez-vous</p>
+            </div>
+            <button class="mobile-nav-toggle" aria-label="Ouvrir le menu" onclick="toggleMenu()"></button>
+            <ul class="nav-menu" role="menubar" aria-label="Menu principal">
+                <li role="none"><a role="menuitem" href="index.html#accueil">Accueil</a></li>
+                <li role="none"><a role="menuitem" href="index.html#services">Services</a></li>
+                <li role="none"><a role="menuitem" href="index.html#avantages">Avantages</a></li>
+                <li role="none"><a role="menuitem" href="login.html" class="btn-login">Connexion</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1>🏥 MediRDV</h1>
+            <h2>Connexion</h2>
+            
+            <form id="loginForm" method="POST" action="../backend/auth/login.php">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de Passe</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Se souvenir de moi</label>
+                </div>
+
+                <div id="error-message" class="error-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    🔐 Se Connecter
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Pas encore inscrit ? <a href="register.html">Créer un compte</a></p>
+                <p><a href="forgot-password.html">Mot de passe oublié ?</a></p>
+            </div>
+
+            <!-- AJOUT : message de confiance -->
+            <div class="security-info">
+                🔒 Connexion sécurisée — <span>Données médicales protégées</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/auth.js"></script>
+
+    <!-- AJOUT : JS non intrusif -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            console.log("Page de connexion MediRDV chargée");
+        });
+    </script>
+
+</body>
+</html>

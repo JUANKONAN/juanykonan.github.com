@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Médecin - MediRDV</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container">
+        <div class="navbar-brand">
+            <p class="tagline">Gestion intelligente de rendez-vous</p>
+        </div>
+    </div>
+</header>
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>🩺 MediRDV</h2>
+            <p class="user-name" id="doctorName">Dr. Médecin</p>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="accueil">📊 Tableau de Bord</a></li>
+                <li><a href="#" class="nav-link" data-section="rendez-vous">📅 Mes Rendez-vous</a></li>
+                <li><a href="#" class="nav-link" data-section="patients">👥 Mes Patients</a></li>
+                <li><a href="#" class="nav-link" data-section="disponibilites">⏰ Disponibilités</a></li>
+                <li><a href="#" class="nav-link" data-section="notifications">🔔 Notifications</a></li>
+                <li><a href="#" class="nav-link" data-section="profil">⚙️ Mon Profil</a></li>
+                <li><a href="../backend/auth/logout.php" class="nav-link logout">🚪 Déconnexion</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Accueil -->
+        <section id="accueil" class="dashboard-section active">
+            <h1>Bienvenue Docteur</h1>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-icon">📅</div>
+                    <h3>RDV Aujourd’hui</h3>
+                    <p class="card-value" id="todayAppointments">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">⏳</div>
+                    <h3>RDV à venir</h3>
+                    <p class="card-value" id="upcomingAppointments">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Patients</h3>
+                    <p class="card-value" id="patientsCount">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">🔔</div>
+                    <h3>Notifications</h3>
+                    <p class="card-value" id="notificationCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rendez-vous -->
+        <section id="rendez-vous" class="dashboard-section">
+            <h2>Mes Rendez-vous</h2>
+            <div id="doctorAppointments" class="appointments-list">
+                <div class="empty-state">Aucun rendez-vous</div>
+            </div>
+        </section>
+
+        <!-- Patients -->
+        <section id="patients" class="dashboard-section">
+            <h2>Mes Patients</h2>
+            <div id="patientsList" class="patients-list">
+                <div class="empty-state">Aucun patient enregistré</div>
+            </div>
+        </section>
+
+        <!-- Disponibilités -->
+        <section id="disponibilites" class="dashboard-section">
+            <h2>Gérer mes Disponibilités</h2>
+            <form id="availabilityForm">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="availabilityDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Heure de début</label>
+                    <input type="time" id="startTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Heure de fin</label>
+                    <input type="time" id="endTime" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+        </section>
+
+        <!-- Notifications -->
+        <section id="notifications" class="dashboard-section">
+            <h2>Notifications</h2>
+            <div id="notificationsList">
+                <div class="empty-state">Aucune notification</div>
+            </div>
+        </section>
+
+        <!-- Profil -->
+        <section id="profil" class="dashboard-section">
+            <h2>Mon Profil</h2>
+            <form id="doctorProfileForm">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Spécialité</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel">
+                </div>
+                <button class="btn btn-primary">Mettre à jour</button>
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<script src="../assets/js/dashboard-doctor.js"></script>
+</body>
+</html>

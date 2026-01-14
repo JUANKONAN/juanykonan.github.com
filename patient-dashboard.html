@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Patient - MediRDV</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Global header reused from main site -->
+    <header class="navbar" role="banner">
+        <div class="container">
+            <div class="navbar-brand">
+              
+                <p class="tagline">Gestion intelligente de rendez-vous</p>
+            </div>
+        </div>
+    </header>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏥 MediRDV</h2>
+                <p class="user-name" id="userName">Patient</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="accueil">📊 Accueil</a></li>
+                    <li><a href="#" class="nav-link" data-section="rendez-vous">📅 Mes Rendez-vous</a></li>
+                    <li><a href="#" class="nav-link" data-section="medecins">👨‍⚕️ Trouver un Médecin</a></li>
+                    <li><a href="#" class="nav-link" data-section="antecedents">📋 Mes Antécédents</a></li>
+                    <li><a href="#" class="nav-link" data-section="notifications">🔔 Notifications</a></li>
+                    <li><a href="#" class="nav-link" data-section="profil">⚙️ Mon Profil</a></li>
+                    <li><a href="../backend/auth/logout.php" class="nav-link logout">🚪 Déconnexion</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Accueil -->
+            <section id="accueil" class="dashboard-section active">
+                <h1>Bienvenue sur votre Tableau de Bord</h1>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">📅</div>
+                        <h3>Rendez-vous à Venir</h3>
+                        <p class="card-value" id="upcomingCount">0</p>
+                        <a href="#" class="btn-small" onclick="showSection('rendez-vous')">Voir Détails</a>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">✓</div>
+                        <h3>Rendez-vous Complétés</h3>
+                        <p class="card-value" id="completedCount">0</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">🔔</div>
+                        <h3>Nouvelles Notifications</h3>
+                        <p class="card-value" id="notificationCount">0</p>
+                        <a href="#" class="btn-small" onclick="showSection('notifications')">Voir</a>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon">⭐</div>
+                        <h3>Médecins Favoris</h3>
+                        <p class="card-value" id="favoriteDoctors">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rendez-vous -->
+            <section id="rendez-vous" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Mes Rendez-vous</h2>
+                    <a href="#" class="btn btn-primary" onclick="showSection('medecins'); return false;">Prendre RDV</a>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="filterAppointments('all')">Tous</button>
+                    <button class="tab-btn" onclick="filterAppointments('upcoming')">À Venir</button>
+                    <button class="tab-btn" onclick="filterAppointments('completed')">Complétés</button>
+                    <button class="tab-btn" onclick="filterAppointments('cancelled')">Annulés</button>
+                </div>
+                <div id="appointmentsList" class="appointments-list">
+                    <div class="empty-state">Aucun rendez-vous pour le moment</div>
+                </div>
+            </section>
+
+            <!-- Trouver un Médecin -->
+            <section id="medecins" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Trouver un Médecin</h2>
+                </div>
+                <div class="filter-section">
+                    <div class="form-group">
+                        <label for="specialite">Spécialité</label>
+                        <select id="specialite" onchange="filterDoctors()">
+                            <option value="">Toutes les spécialités</option>
+                            <option value="Médecine Générale">Médecine Générale</option>
+                            <option value="Cardiologie">Cardiologie</option>
+                            <option value="Dermatologie">Dermatologie</option>
+                            <option value="Pédiatrie">Pédiatrie</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="doctorsList" class="doctors-grid">
+                    <div class="empty-state">Chargement des médecins...</div>
+                </div>
+            </section>
+
+            <!-- Antécédents -->
+            <section id="antecedents" class="dashboard-section">
+                <h2>Mes Antécédents Médicaux</h2>
+                <div id="antecedentsList" class="antecedents-list">
+                    <div class="empty-state">Aucun antécédent enregistré</div>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section id="notifications" class="dashboard-section">
+                <h2>Notifications</h2>
+                <div id="notificationsList" class="notifications-list">
+                    <div class="empty-state">Aucune notification</div>
+                </div>
+            </section>
+
+            <!-- Profil -->
+            <section id="profil" class="dashboard-section">
+                <h2>Mon Profil</h2>
+                <form id="profileForm" class="profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" name="nom" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" name="prenom" disabled>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone">
+                    </div>
+                    <div class="form-group">
+                        <label for="adresse">Adresse</label>
+                        <input type="text" id="adresse" name="adresse">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="updateProfile()">Mettre à Jour</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Appointment Details -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('appointmentModal')">&times;</span>
+            <h2>Détails du Rendez-vous</h2>
+            <div id="appointmentDetails"></div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="editAppointment()">Modifier</button>
+                <button class="btn btn-danger" onclick="cancelAppointment()">Annuler</button>
+                <button class="btn" onclick="closeModal('appointmentModal')">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Booking -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookingModal')">&times;</span>
+            <h2>Prendre un Rendez-vous</h2>
+            <form id="bookingForm">
+                <input type="hidden" id="doctorId" name="doctor_id">
+                <div class="form-group">
+                    <label for="bookingDate">Date</label>
+                    <input type="date" id="bookingDate" name="booking_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingTime">Heure</label>
+                    <select id="bookingTime" name="booking_time" required>
+                        <option value="">Sélectionnez une heure</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="motif">Motif de la Consultation</label>
+                    <textarea id="motif" name="motif" placeholder="Décrivez brièvement votre motif de visite"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirmer le Rendez-vous</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/dashboard-patient.js"></script>
+</body>
+</html>

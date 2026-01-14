@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediRDV - Plateforme sécurisée de gestion des rendez-vous médicaux">
+    <meta name="theme-color" content="#2b6cb0">
+    <title>MediRDV - Gestion des rendez-vous médicaux</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/chat.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js" defer></script>
+    <script src="../assets/js/chatbot.js" defer></script>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">Passer au contenu principal</a>
+
+<header class="navbar" role="banner">
+    <div class="container">
+
+        <!-- LOGO + SLOGAN -->
+        <div class="navbar-brand">
+
+            <span class="brand-name">MediRDV</span>
+            <p class="tagline">Gestion intelligente de rendez-vous</p>
+        </div>
+
+        <!-- MENU MOBILE -->
+        <button class="mobile-nav-toggle" aria-label="Ouvrir le menu" onclick="toggleMenu()">
+            
+        </button>
+
+        <!-- NAVIGATION -->
+        <ul class="nav-menu" role="menubar" aria-label="Menu principal">
+            <li role="none"><a role="menuitem" href="#accueil">Accueil</a></li>
+            <li role="none"><a role="menuitem" href="#services">Services</a></li>
+            <li role="none"><a role="menuitem" href="#avantages">Avantages</a></li>
+            <li role="none">
+                <a role="menuitem" href="login.html" class="btn-login">Connexion</a>
+            </li>
+        </ul>
+
+    </div>
+</header>
+
+<main id="main-content">
+
+    <!-- HERO -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Vos rendez-vous médicaux simplifiés</h1>
+            <p>Prenez rendez-vous en ligne, recevez des rappels et suivez vos consultations en toute sécurité.</p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">Créer un compte</a>
+                <a href="login.html" class="btn btn-secondary">Se connecter</a>
+            </div>
+
+            <div class="trust-section" aria-hidden="true">
+                <div class="trust-card">
+                    <div class="stat-value"> +1 200</div>
+                    <div class="stat-label">Patients</div>
+                </div>
+                <div class="trust-card">
+                    <div class="stat-value">85</div>
+                    <div class="stat-label">Praticiens</div>
+                </div>
+                <div class="trust-card">
+                    <div class="stat-value">96%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="illustration"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3>Prise de RDV</h3>
+                    <p>Réservez vos consultations en quelques clics.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🔔</div>
+                    <h3>Rappels automatiques</h3>
+                    <p>Notifications par SMS et email.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">👨‍⚕️</div>
+                    <h3>Médecins qualifiés</h3>
+                    <p>Choisissez selon la spécialité et la disponibilité.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>Assistant intelligent</h3>
+                    <p>Un chatbot pour vous guider 24h/24.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact</h2>
+
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h4>📞 Téléphone</h4>
+                    <p>+225 07 23 45 67 89</p>
+                </div>
+                <div class="contact-card">
+                    <h4>📧 Email</h4>
+                    <p>support@medirdv.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 MediRDV – Tous droits réservés.</p>
+    </div>
+</footer>
+
+<!-- CHATBOT -->
+<div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+        Assistant MediRDV
+        <button id="chatbot-close" aria-label="Fermer">×</button>
+    </div>
+
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+
+    <form id="chatbot-form" class="chatbot-form">
+        <input id="chatbot-input" type="text" placeholder="Posez une question sur vos RDV..." required>
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Ouvrir le chatbot">💬</button>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll('.stat-value');
+
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = parseInt(counter.innerText.replace(/\D/g, ''));
+            let count = 0;
+            const speed = 50; // plus petit = plus rapide
+
+            const increment = Math.ceil(target / 50);
+
+            const run = () => {
+                count += increment;
+                if(count > target) count = target;
+                counter.innerText = counter.innerText.includes('%') ? count + '%' : '+ ' + count;
+                if(count < target) {
+                    setTimeout(run, speed);
+                }
+            };
+            run();
+        };
+        updateCount();
+    });
+});
+</script>
+<script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
